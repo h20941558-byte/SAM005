@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Department of Computer Science | Tagore College of Arts and Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --black: #000000;
+  --surface: #121212;
+  --line: #2b2b2b;
+  --orange: #ff6a00;
+  --orange-soft: #ffa15c;
+  --text: #f3f3f3;
+  --muted: #a9a9a9;
+  --error: #ff7b6b;
+  --ok: #7bdc9b;
+  --radius: 10px;
+  --head-font: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --body-font: "DM Sans", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--body-font);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+/* ---------- Navbar ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 5vw;
+  background: var(--black);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--head-font);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--orange);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.site-header nav a { color: var(--text); font-weight: 500; }
+.site-header nav a:hover { color: var(--orange-soft); }
+
+.user-chip { color: var(--orange-soft); font-size: .9rem; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--orange);
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--orange-soft); }
+
+/* ---------- Hero ---------- */
+/* To use your own computer science image, replace the background-image below with:
+   background-image: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)), url("images/hero.jpg");
+   background-size: cover; background-position: center; */
+.hero {
+  min-height: 85vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 80px 6vw;
+  background-color: var(--black);
+  background-image:
+    radial-gradient(ellipse at 50% 115%, rgba(255, 106, 0, .38), transparent 60%),
+    linear-gradient(rgba(255, 106, 0, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 106, 0, .09) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+
+.hero h1 {
+  font-family: var(--head-font);
+  font-weight: 800;
+  font-size: clamp(2.3rem, 7vw, 5.2rem);
+  line-height: 1.05;
+  max-width: 14ch;
+  margin: 0 auto 20px;
+}
+
+.college {
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  color: var(--orange);
+  font-weight: 500;
+}
+
+.hero-inner { animation: rise .8s ease-out both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 72px 5vw;
+}
+
+.section h2 {
+  font-family: var(--head-font);
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: var(--orange);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+
+.about-box { min-height: 180px; color: var(--muted); max-width: 70ch; }
+
+/* ---------- Features ---------- */
+.feature-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.feature {
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 22px 28px;
+  min-width: 200px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.feature:hover { border-color: var(--orange); background: #1a1a1a; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 5vw;
+  text-align: center;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ---------- Dialogs ---------- */
+dialog {
+  margin: auto;
+  width: min(440px, 92vw);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, .8); }
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.dialog-head h2 { font-family: var(--head-font); font-size: 1.5rem; }
+
+.icon-btn {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.icon-btn:hover { color: var(--orange); }
+
+.tabs, .modes { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+
+.tab, .mode {
+  font: inherit;
+  font-size: .9rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+.tab[aria-pressed="true"], .mode[aria-pressed="true"] {
+  color: var(--black);
+  background: var(--orange);
+  border-color: var(--orange);
+  font-weight: 700;
+}
+
+form { display: grid; gap: 14px; margin-top: 8px; }
+
+label { display: grid; gap: 6px; font-size: .9rem; color: var(--muted); }
+
+input, textarea, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color-scheme: dark;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--orange); outline: none; }
+
+form .btn { padding: 11px 20px; margin-top: 4px; }
+
+.msg { min-height: 1.4em; margin-top: 12px; font-size: .9rem; color: var(--error); }
+.msg.ok { color: var(--ok); }
+
+.feature-list { list-style: none; display: grid; gap: 12px; }
+.feature-list li {
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.feature-list strong { display: block; color: var(--orange-soft); }
+.feature-list span { color: var(--muted); font-size: .9rem; }
+
+/* ---------- Dashboard ---------- */
+.dashboard {
+  display: none;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 5vw 64px;
+  gap: 28px;
+  grid-template-columns: 240px 1fr;
+}
+.in-dash .dashboard { display: grid; }
+.in-dash main, .in-dash .site-footer { display: none; }
+
+.dash-side { position: sticky; top: 76px; align-self: start; }
+.dash-who { color: var(--orange-soft); font-weight: 700; margin-bottom: 12px; }
+#dashNav { display: grid; gap: 6px; }
+
+.dash-item {
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.dash-item:hover { border-color: var(--orange); }
+.dash-item[aria-current="page"] {
+  background: var(--orange);
+  color: var(--black);
+  border-color: var(--orange);
+  font-weight: 700;
+}
+
+.dash-main { min-width: 0; }
+.dash-main h2 {
+  font-family: var(--head-font);
+  font-size: 1.8rem;
+  color: var(--orange);
+  margin-bottom: 18px;
+}
+.dash-main .panel { padding: 22px; }
+.panel h3 { font-family: var(--head-font); font-size: 1.1rem; margin-bottom: 14px; }
+.panel form + .btn-sm, .panel form + ul, .panel form + p { margin-top: 18px; }
+
+.stack { display: grid; gap: 18px; }
+.items { list-style: none; display: grid; gap: 12px; }
+.items li {
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.items p { white-space: pre-line; margin-top: 4px; }
+.item-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.item-head strong { color: var(--orange-soft); }
+.meta { display: block; color: var(--muted); margin-top: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.actions:empty { display: none; }
+
+.btn-sm {
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--orange);
+  border: 1px solid var(--orange);
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-sm:hover { background: var(--orange-soft); }
+.btn-sm.danger { background: transparent; color: var(--error); border-color: var(--error); }
+
+.badge {
+  font-size: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge.approved { color: var(--ok); border-color: var(--ok); }
+.badge.pending { color: var(--orange-soft); border-color: var(--orange-soft); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.tile strong { display: block; font-family: var(--head-font); font-size: 2rem; line-height: 1.1; }
+.tile span { color: var(--muted); font-size: .9rem; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--orange-soft); font-weight: 700; }
+
+.empty, .hint { color: var(--muted); }
+.link, .feature-list a { color: var(--orange-soft); text-decoration: underline; word-break: break-all; }
+.about-box p { white-space: pre-line; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  z-index: 50;
+  max-width: 90vw;
+  background: var(--orange);
+  color: var(--black);
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 800px) {
+  .dashboard { grid-template-columns: 1fr; padding-top: 20px; }
+  .dash-side { position: static; }
+  #dashNav { display: flex; overflow-x: auto; padding-bottom: 8px; }
+  .dash-item { white-space: nowrap; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .site-header { justify-content: center; }
+  .feature { flex: 1 1 100%; }
+  .panel { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-inner { animation: none; }
+  .feature, .toast { transition: none; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <a class="brand" href="#home">Computer Science</a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a id="dashLink" href="#" hidden>Dashboard</a>
+      <span id="userChip" class="user-chip" hidden></span>
+      <button id="loginBtn" class="btn" type="button">Login</button>
+    </nav>
+  </header>
+
+  <!-- DASHBOARD (shown after login) -->
+  <section id="dashboard" class="dashboard" aria-label="Dashboard">
+    <aside class="dash-side">
+      <p id="dashWho" class="dash-who"></p>
+      <nav id="dashNav" aria-label="Dashboard menu"></nav>
+    </aside>
+    <div class="dash-main">
+      <h2 id="dashTitle"></h2>
+      <div id="dashContent"></div>
+    </div>
+  </section>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <h1>Department of Computer Science</h1>
+        <p class="college">Tagore College of Arts and Science</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="panel about-box">
+        <!-- TODO: Replace this text with your department details -->
+        <p>Department details will be added here.</p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <h2>Features</h2>
+      <div class="feature-grid">
+        <button class="feature" type="button" data-feature="circular">Circular</button>
+        <button class="feature" type="button" data-feature="calendar">Academic Calendar</button>
+        <button class="feature" type="button" data-feature="events">Events</button>
+        <button class="feature" type="button" data-feature="announcement">University Announcement</button>
+        <button class="feature" type="button" data-feature="results">University Results</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Department of Computer Science, Tagore College of Arts and Science</p>
+  </footer>
+
+  <!-- LOGIN / REGISTER DIALOG -->
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <div class="dialog-head">
+      <h2 id="authTitle">Login</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+
+    <div class="tabs" role="group" aria-label="Choose role">
+      <button type="button" class="tab" data-role="student" aria-pressed="true">Student</button>
+      <button type="button" class="tab" data-role="staff" aria-pressed="false">Staff</button>
+      <button type="button" class="tab" data-role="hod" aria-pressed="false">HOD</button>
+      <button type="button" class="tab" data-role="admin" aria-pressed="false">Admin</button>
+    </div>
+
+    <div class="modes" id="modeSwitch" role="group" aria-label="Login or register">
+      <button type="button" class="mode" data-mode="login" aria-pressed="true">Login</button>
+      <button type="button" class="mode" data-mode="register" aria-pressed="false">Register</button>
+    </div>
+
+    <form id="authForm" novalidate></form>
+    <p id="authMsg" class="msg" role="alert"></p>
+  </dialog>
+
+  <!-- FEATURE DIALOG -->
+  <dialog id="featureDialog" aria-labelledby="featureTitle">
+    <div class="dialog-head">
+      <h2 id="featureTitle">Feature</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <ul id="featureList" class="feature-list"></ul>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script>
+(() => {
+  "use strict";
+
+  // =====================================================
+  //  1. SUPABASE SETTINGS  (paste your own values here)
+  // =====================================================
+  // Supabase dashboard -> Project Settings -> API
+  const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL";
+  const SUPABASE_ANON_KEY = "PASTE_YOUR_ANON_PUBLIC_KEY";
+  // Logins are stored as emails like student-21cs001@EMAIL_DOMAIN. Any domain-looking text works.
+  const EMAIL_DOMAIN = "tagore-cs.in";
+  const BUCKET = "materials";
+
+  const configured = !SUPABASE_URL.startsWith("PASTE") && !SUPABASE_ANON_KEY.startsWith("PASTE");
+  const sb = configured && window.supabase
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+
+  // ---------- Helpers ----------
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  // Builds DOM elements safely (text is never parsed as HTML)
+  function h(tag, props = {}, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (v === true) el.setAttribute(k, "");
+      else if (v !== false && v != null) el.setAttribute(k, v);
+    }
+    kids.flat().forEach((c) => {
+      if (c == null || c === false) return;
+      el.append(c.nodeType ? c : document.createTextNode(String(c)));
+    });
+    return el;
+  }
+
+  const MAX_FILE = 10 * 1024 * 1024; // 10 MB per upload
+  const PASS_MARK = 40;
+  const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  const ROLES = {
+    student: { label: "Student", idLabel: "Roll No" },
+    staff: { label: "Staff", idLabel: "Staff ID" },
+    hod: { label: "HOD", idLabel: "HOD ID" },
+    admin: { label: "Admin" },
+  };
+
+  const KIND_LABEL = {
+    notes: "Notes & PDFs",
+    pyq: "Previous year question papers",
+    assignment: "Assignments",
+  };
+
+  // ---------- State ----------
+  let me = null; // { role, name, id (roll / staff id), uid }
+  let aboutText = "Department details will be added here.";
+  const TABLES = ["profiles", "circulars", "announcements", "materials", "events", "timetable", "calendar", "academics", "results"];
+  const T = Object.fromEntries(TABLES.map((n) => [n, []])); // local copy of the database tables
+
+  const getSession = () => me;
+
+  // ---------- Database helpers ----------
+  async function run(promise) {
+    const { data, error } = await promise;
+    if (error) {
+      console.error(error);
+      toast(error.message || "Database error.");
+      return null;
+    }
+    return data ?? true;
+  }
+  const ins = (table, row) => run(sb.from(table).insert(row));
+  const upd = (table, id, patch) => run(sb.from(table).update(patch).eq("id", id));
+  const del = (table, id) => run(sb.from(table).delete().eq("id", id));
+
+  async function loadAll(names = TABLES) {
+    const res = await Promise.all(
+      names.map((n) => sb.from(n).select("*").order("created_at", { ascending: false }))
+    );
+    res.forEach((r, i) => {
+      if (r.error) { console.error(names[i], r.error); return; }
+      T[names[i]] = r.data.map((x) => ({ ...x, date: x.date || (x.created_at || "").slice(0, 10) }));
+    });
+  }
+
+  async function refresh(names) {
+    await loadAll(names);
+    rerender();
+  }
+
+  const emailFor = (role, id) =>
+    role === "admin"
+      ? `admin@${EMAIL_DOMAIN}`
+      : `${role}-${String(id).toLowerCase().replace(/[^a-z0-9]/g, "")}@${EMAIL_DOMAIN}`;
+
+  async function getProfile(userId) {
+    const { data } = await sb.from("profiles").select("*").eq("id", userId).maybeSingle();
+    return data;
+  }
+
+  function setMe(p) {
+    me = { role: p.role, name: p.name, id: p.login_id, uid: p.id };
+  }
+
+  const safeUrl = (u) => {
+    try {
+      const x = new URL(u);
+      return /^https?:$/.test(x.protocol) ? x.href : null;
+    } catch { return null; }
+  };
+
+  // ---------- Toast ----------
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+  }
+
+  // ---------- Elements ----------
+  const authDialog = $("#authDialog");
+  const featureDialog = $("#featureDialog");
+  const authForm = $("#authForm");
+  const authMsg = $("#authMsg");
+  const authTitle = $("#authTitle");
+  const loginBtn = $("#loginBtn");
+  const userChip = $("#userChip");
+  const dashLink = $("#dashLink");
+  const modeSwitch = $("#modeSwitch");
+
+  let role = "student";
+  let mode = "login";
+
+  // =====================================================
+  //  2. LOGIN / REGISTER  (Supabase Auth)
+  // =====================================================
+  const fieldHTML = (name, label, type = "text", autocomplete = "off") => `
+    <label>${label}
+      <input name="${name}" type="${type}" autocomplete="${autocomplete}" required>
+    </label>`;
+
+  function renderForm() {
+    const r = ROLES[role];
+    let html = "";
+
+    if (role === "admin") {
+      html += fieldHTML("username", "Username", "text", "username");
+      html += fieldHTML("password", "Password", "password", "current-password");
+    } else if (mode === "register") {
+      html += fieldHTML("name", "Name");
+      html += fieldHTML("id", r.idLabel);
+      html += fieldHTML("dob", "Date of birth", "date");
+    } else {
+      html += fieldHTML("id", r.idLabel);
+      html += fieldHTML("dob", "Date of birth", "date");
+    }
+
+    const action = mode === "register" && role !== "admin" ? "Register" : "Login";
+    html += `<button class="btn" type="submit">${action}</button>`;
+
+    authForm.innerHTML = html;
+    authTitle.textContent = role === "admin" ? "Admin login" : `${r.label} ${action.toLowerCase()}`;
+
+    modeSwitch.hidden = role === "admin";
+    $$(".tab").forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.role === role)));
+    $$(".mode").forEach((m) => m.setAttribute("aria-pressed", String(m.dataset.mode === mode)));
+    setMsg("");
+  }
+
+  function setMsg(text, ok = false) {
+    authMsg.textContent = text;
+    authMsg.classList.toggle("ok", ok);
+  }
+
+  function openAuth(message = "") {
+    renderForm();
+    if (message) setMsg(message);
+    if (!authDialog.open) authDialog.showModal();
+  }
+
+  async function onSuccess(profile) {
+    setMe(profile);
+    updateNav();
+    setMsg("Loading your dashboard...", true);
+    await loadAll();
+    setMsg(`Welcome, ${profile.name}.`, true);
+    setTimeout(() => {
+      if (authDialog.open) authDialog.close();
+      openDashboard();
+    }, 500);
+  }
+
+  authForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!sb) {
+      setMsg("Database is not connected. Add the Supabase URL and key at the top of the script.");
+      return;
+    }
+    const data = Object.fromEntries(new FormData(authForm));
+    if (Object.values(data).some((v) => !String(v).trim())) {
+      setMsg("Please fill in all the fields.");
+      return;
+    }
+
+    const btn = $("button[type=submit]", authForm);
+    btn.disabled = true;
+    try {
+      // ----- Admin -----
+      if (role === "admin") {
+        if (data.username.trim().toLowerCase() !== "admin") {
+          setMsg("Wrong username or password.");
+          return;
+        }
+        const { data: res, error } = await sb.auth.signInWithPassword({
+          email: emailFor("admin", "admin"),
+          password: data.password,
+        });
+        if (error) { setMsg("Wrong username or password."); return; }
+        const p = await getProfile(res.user.id);
+        if (!p || p.role !== "admin") {
+          await sb.auth.signOut();
+          setMsg("This account is not set up as admin yet. Run the admin step of the SQL file.");
+          return;
+        }
+        await onSuccess(p);
+        return;
+      }
+
+      const key = data.id.trim().toUpperCase();
+      const email = emailFor(role, key);
+
+      // ----- Register -----
+      if (mode === "register") {
+        const { data: su, error } = await sb.auth.signUp({ email, password: data.dob });
+        if (error) {
+          setMsg(/registered|exists/i.test(error.message)
+            ? `This ${ROLES[role].idLabel} is already registered. Use Login.`
+            : error.message);
+          return;
+        }
+        if (!su.session) {
+          setMsg("Registration needs 'Confirm email' turned OFF in Supabase (Authentication settings).");
+          return;
+        }
+        const { error: pe } = await sb.from("profiles").insert({
+          id: su.user.id, role, login_id: key, name: data.name.trim(),
+        });
+        await sb.auth.signOut();
+        if (pe) { setMsg(pe.message); return; }
+        mode = "login";
+        renderForm();
+        setMsg("Registered. Now login with your ID and date of birth.", true);
+        return;
+      }
+
+      // ----- Login -----
+      const { data: res, error } = await sb.auth.signInWithPassword({ email, password: data.dob });
+      if (error) {
+        setMsg(`Wrong ${ROLES[role].idLabel} or date of birth. Register first if you are new.`);
+        return;
+      }
+      const p = await getProfile(res.user.id);
+      if (!p) {
+        await sb.auth.signOut();
+        setMsg("This account has been removed.");
+      } else if (p.role !== role) {
+        await sb.auth.signOut();
+        setMsg(`This is not a ${ROLES[role].label} account.`);
+      } else {
+        await onSuccess(p);
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $$(".tab").forEach((t) =>
+    t.addEventListener("click", () => {
+      role = t.dataset.role;
+      renderForm();
+    })
+  );
+  $$(".mode").forEach((m) =>
+    m.addEventListener("click", () => {
+      mode = m.dataset.mode;
+      renderForm();
+    })
+  );
+
+  // =====================================================
+  //  3. NAVBAR
+  // =====================================================
+  function updateNav() {
+    if (me) {
+      userChip.hidden = false;
+      userChip.textContent = `${ROLES[me.role].label}: ${me.name}`;
+      dashLink.hidden = false;
+      loginBtn.textContent = "Logout";
+    } else {
+      userChip.hidden = true;
+      dashLink.hidden = true;
+      loginBtn.textContent = "Login";
+    }
+  }
+
+  loginBtn.addEventListener("click", async () => {
+    if (me) {
+      if (sb) await sb.auth.signOut();
+      me = null;
+      current = null;
+      TABLES.forEach((n) => { T[n] = []; });
+      leaveDashboard();
+      updateNav();
+    } else {
+      mode = "login";
+      openAuth();
+    }
+  });
+
+  dashLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    openDashboard();
+  });
+
+  $$('.site-header a[href^="#"]').forEach((a) => {
+    if (a.id === "dashLink") return;
+    a.addEventListener("click", leaveDashboard);
+  });
+
+  // =====================================================
+  //  4. PUBLIC FEATURE CARDS
+  // =====================================================
+  function featureData(key) {
+    const byDate = (a, b) => (a.date || "").localeCompare(b.date || "");
+    switch (key) {
+      case "circular":
+        return {
+          title: "Circular",
+          items: T.circulars.filter((c) => c.status === "approved").map((c) => ({ t: c.title, d: `${c.date} · ${c.body}` })),
+        };
+      case "calendar":
+        return { title: "Academic Calendar", items: [...T.calendar].sort(byDate).map((c) => ({ t: c.title, d: c.date })) };
+      case "events":
+        return {
+          title: "Events",
+          items: [...T.events].sort(byDate).map((e) => ({ t: e.title, d: `${e.date}${e.venue ? " · " + e.venue : ""}` })),
+        };
+      case "announcement":
+        return { title: "University Announcement", items: T.announcements.map((a) => ({ t: a.title, d: `${a.date} · ${a.body}` })) };
+      default:
+        return { title: "University Results", items: T.results.map((r) => ({ t: r.title, d: r.url, href: r.url })) };
+    }
+  }
+
+  $$(".feature").forEach((card) =>
+    card.addEventListener("click", () => {
+      const f = featureData(card.dataset.feature);
+      if (!me) {
+        mode = "login";
+        openAuth(`Please login to view ${f.title}.`);
+        return;
+      }
+      $("#featureTitle").textContent = f.title;
+      const list = $("#featureList");
+      list.replaceChildren();
+      if (!f.items.length) list.append(h("li", {}, h("span", {}, "Nothing published yet.")));
+      f.items.forEach((item) => {
+        const detail = item.href && safeUrl(item.href)
+          ? h("a", { class: "link", href: safeUrl(item.href), target: "_blank", rel: "noopener noreferrer" }, item.d)
+          : h("span", {}, item.d);
+        list.append(h("li", {}, h("strong", {}, item.t), detail));
+      });
+      featureDialog.showModal();
+    })
+  );
+
+  [authDialog, featureDialog].forEach((dlg) => {
+    $$("[data-close]", dlg).forEach((b) => b.addEventListener("click", () => dlg.close()));
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  });
+
+  function renderAbout() {
+    const p = $(".about-box p");
+    if (p) p.textContent = aboutText;
+  }
+
+  async function loadAbout() {
+    if (!sb) return;
+    const { data } = await sb.from("site_content").select("value").eq("key", "about").maybeSingle();
+    if (data && data.value) {
+      aboutText = data.value;
+      renderAbout();
+    }
+  }
+
+  // =====================================================
+  //  5. DASHBOARD SHELL
+  // =====================================================
+  let current = null; // { modules, index }
+  let editTarget = null; // profile id being edited in Manage users
+
+  function leaveDashboard() {
+    document.body.classList.remove("in-dash");
+  }
+
+  function openDashboard() {
+    if (!me) return;
+    document.body.classList.add("in-dash");
+    current = { modules: modulesFor(me), index: 0 };
+    editTarget = null;
+    $("#dashWho").textContent = `${ROLES[me.role].label} dashboard`;
+    buildDashNav();
+    rerender();
+    window.scrollTo(0, 0);
+  }
+
+  function buildDashNav() {
+    const nav = $("#dashNav");
+    nav.replaceChildren(
+      ...current.modules.map((m, i) =>
+        h(
+          "button",
+          {
+            type: "button",
+            class: "dash-item",
+            "aria-current": i === current.index ? "page" : false,
+            onclick: () => {
+              current.index = i;
+              editTarget = null;
+              buildDashNav();
+              rerender();
+            },
+          },
+          m.label
+        )
+      )
+    );
+  }
+
+  function rerender() {
+    if (!current) return;
+    const m = current.modules[current.index];
+    $("#dashTitle").textContent = m.label;
+    $("#dashContent").replaceChildren(m.render());
+  }
+
+  const M = (label, render) => ({ label, render });
+
+  function modulesFor(s) {
+    switch (s.role) {
+      case "admin":
+        return [
+          M("Overview", overviewView),
+          M("Manage users", () => usersView({ roles: ["student", "staff", "hod"] })),
+          M("Circulars", circularsView),
+          M("Announcements", () => announcementsView(true)),
+          M("Study materials", () => materialsView(["notes", "pyq"], true)),
+          M("Timetable", () => timetableView(true)),
+          M("University results", () => resultsView(true)),
+          M("Website content", contentView),
+        ];
+      case "hod":
+        return [
+          M("Overview", overviewView),
+          M("Approve circulars", circularsView),
+          M("Announcements", () => announcementsView(true)),
+          M("Staff details", () => usersView({ roles: ["staff"] })),
+          M("Student details", () => usersView({ roles: ["student"], readOnly: true })),
+          M("Academic reports", reportsView),
+          M("Events", eventsView),
+        ];
+      case "staff":
+        return [
+          M("Notes & materials", () => materialsView(["notes"], true)),
+          M("Previous year questions", () => materialsView(["pyq"], true)),
+          M("Class announcements", () => announcementsView(true)),
+          M("Assignments", () => materialsView(["assignment"], true)),
+          M("Student academics", academicsEntryView),
+          M("Timetable", () => timetableView(false)),
+        ];
+      default:
+        return [
+          M("My dashboard", studentHome),
+          M("Circulars", circularsView),
+          M("Announcements", () => announcementsView(false)),
+          M("Notes & PDFs", () => materialsView(["notes"], false)),
+          M("Question papers", () => materialsView(["pyq"], false)),
+          M("University results", () => resultsView(false)),
+          M("Timetable", () => timetableView(false)),
+          M("Assignments", () => materialsView(["assignment"], false)),
+          M("Academic details", studentAcademicsView),
+          M("Profile", profileView),
+        ];
+    }
+  }
+
+  // =====================================================
+  //  6. SHARED UI PIECES
+  // =====================================================
+  const section = (title, ...kids) =>
+    h("section", { class: "panel" }, title ? h("h3", {}, title) : null, ...kids);
+  const empty = (t) => h("p", { class: "empty" }, t);
+  const badge = (t, cls = "") => h("span", { class: "badge " + cls }, t);
+  const meta = (...parts) => h("small", { class: "meta" }, parts.filter(Boolean).join(" · "));
+  const delBtn = (fn, label = "Delete") =>
+    h("button", { class: "btn-sm danger", type: "button", onclick: fn }, label);
+  const tile = (label, val) => h("div", { class: "tile" }, h("strong", {}, String(val)), h("span", {}, label));
+
+  const table = (heads, rows) =>
+    h(
+      "div",
+      { class: "table-wrap" },
+      h(
+        "table",
+        {},
+        h("thead", {}, h("tr", {}, heads.map((x) => h("th", {}, x)))),
+        h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c) => h("td", {}, c)))))
+      )
+    );
+
+  async function removeFrom(coll, id) {
+    if (!confirm("Delete this item?")) return;
+    if (coll === "materials") {
+      const m = T.materials.find((x) => x.id === id);
+      if (m && m.file_path) await sb.storage.from(BUCKET).remove([m.file_path]);
+    }
+    if (await del(coll, id)) await refresh([coll]);
+  }
+
+  // fields: [{name,label,type,required,options,value,readonly,disabled,accept,min,max}]
+  function makeForm(fields, submitLabel, onSubmit) {
+    const form = h("form", { class: "inline-form", novalidate: true });
+    const inputs = {};
+    fields.forEach((f) => {
+      let input;
+      if (f.type === "textarea") {
+        input = h("textarea", { name: f.name, rows: 3 }, f.value || "");
+      } else if (f.type === "select") {
+        input = h(
+          "select",
+          { name: f.name, disabled: !!f.disabled },
+          (f.options || []).map((o) => {
+            const [v, l] = Array.isArray(o) ? o : [o, o];
+            return h("option", { value: v, selected: v === f.value }, l);
+          })
+        );
+      } else {
+        input = h("input", {
+          name: f.name, type: f.type || "text", value: f.value ?? "",
+          readonly: !!f.readonly, accept: f.accept, min: f.min, max: f.max,
+        });
+      }
+      inputs[f.name] = input;
+      form.append(h("label", {}, f.label, input));
+    });
+    const msg = h("p", { class: "msg", role: "alert" });
+    const btn = h("button", { class: "btn", type: "submit" }, submitLabel);
+    form.append(btn, msg);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const vals = {};
+      for (const f of fields) {
+        const i = inputs[f.name];
+        vals[f.name] = i.type === "file" ? i.files[0] : i.value.trim();
+        if (f.required !== false && !vals[f.name]) {
+          msg.textContent = `${f.label} is required.`;
+          return;
+        }
+      }
+      msg.textContent = "";
+      btn.disabled = true;
+      try {
+        await onSubmit(vals, form, msg);
+      } catch (err) {
+        console.error(err);
+        msg.textContent = "Something went wrong. Please try again.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    return form;
+  }
+
+  // =====================================================
+  //  7. OVERVIEW (Admin, HOD)
+  // =====================================================
+  function overviewView() {
+    const count = (r) => T.profiles.filter((p) => p.role === r).length;
+    const tiles = [
+      tile("Students", count("student")),
+      tile("Staff", count("staff")),
+      me.role === "admin" ? tile("HODs", count("hod")) : null,
+      tile("Circulars waiting for approval", T.circulars.filter((c) => c.status === "pending").length),
+      tile("Announcements", T.announcements.length),
+      tile("Events", T.events.length),
+      tile("Study materials", T.materials.filter((m) => m.kind !== "assignment").length),
+    ];
+    return h(
+      "div",
+      { class: "stack" },
+      h("div", { class: "tiles" }, tiles),
+      section(
+        "Latest announcements",
+        T.announcements.length
+          ? h("ul", { class: "items" }, T.announcements.slice(0, 3).map((a) =>
+              h("li", {}, h("strong", {}, a.title), h("p", {}, a.body), meta(a.date, "by " + a.by_name))))
+          : empty("No announcements yet.")
+      )
+    );
+  }
+
+  // =====================================================
+  //  8. STUDENT HOME
+  // =====================================================
+  function studentHome() {
+    const approved = T.circulars.filter((c) => c.status === "approved");
+    return h(
+      "div",
+      { class: "stack" },
+      section(null, h("h3", {}, `Welcome, ${me.name}`), h("p", { class: "hint" }, `Roll No: ${me.id}`)),
+      h("div", { class: "tiles" }, [
+        tile("Circulars", approved.length),
+        tile("Announcements", T.announcements.length),
+        tile("Notes & PDFs", T.materials.filter((m) => m.kind === "notes").length),
+        tile("Assignments", T.materials.filter((m) => m.kind === "assignment").length),
+      ]),
+      section(
+        "Latest circulars",
+        approved.length
+          ? h("ul", { class: "items" }, approved.slice(0, 3).map((c) =>
+              h("li", {}, h("strong", {}, c.title), h("p", {}, c.body), meta(c.date))))
+          : empty("No circulars yet.")
+      ),
+      section(
+        "Latest announcements",
+        T.announcements.length
+          ? h("ul", { class: "items" }, T.announcements.slice(0, 3).map((a) =>
+              h("li", {}, h("strong", {}, a.title), h("p", {}, a.body), meta(a.date, "by " + a.by_name))))
+          : empty("No announcements yet.")
+      )
+    );
+  }
+
+  // =====================================================
+  //  9. CIRCULARS  (Admin creates, HOD approves, others view)
+  // =====================================================
+  function circularsView() {
+    const wrap = h("div", { class: "stack" });
+
+    if (me.role === "admin") {
+      wrap.append(
+        section(
+          "New circular",
+          h("p", { class: "hint" }, "A new circular is visible to others only after the HOD approves it."),
+          makeForm(
+            [
+              { name: "title", label: "Title" },
+              { name: "body", label: "Details", type: "textarea" },
+            ],
+            "Submit for approval",
+            async (v) => {
+              if (await ins("circulars", { title: v.title, body: v.body, by_name: me.name })) {
+                toast("Circular submitted for HOD approval.");
+                await refresh(["circulars"]);
+              }
+            }
+          )
+        )
+      );
+    }
+
+    const list = me.role === "admin" || me.role === "hod" ? T.circulars : T.circulars.filter((c) => c.status === "approved");
+    wrap.append(
+      section(
+        "Circulars",
+        list.length
+          ? h("ul", { class: "items" }, list.map((c) => {
+              const pendingForHod = me.role === "hod" && c.status === "pending";
+              return h(
+                "li",
+                {},
+                h("div", { class: "item-head" }, h("strong", {}, c.title),
+                  badge(c.status === "approved" ? "Approved" : "Pending", c.status)),
+                h("p", {}, c.body),
+                meta(c.date, "by " + (c.by_name || "Admin")),
+                h("div", { class: "actions" },
+                  pendingForHod
+                    ? h("button", { class: "btn-sm", type: "button", onclick: async () => {
+                        if (await upd("circulars", c.id, { status: "approved" })) {
+                          toast("Circular approved.");
+                          await refresh(["circulars"]);
+                        }
+                      } }, "Approve")
+                    : null,
+                  pendingForHod || me.role === "admin"
+                    ? delBtn(() => removeFrom("circulars", c.id), pendingForHod ? "Reject" : "Delete")
+                    : null)
+              );
+            }))
+          : empty("No circulars yet.")
+      )
+    );
+    return wrap;
+  }
+
+  // =====================================================
+  //  10. ANNOUNCEMENTS
+  // =====================================================
+  function announcementsView(canPost) {
+    const wrap = h("div", { class: "stack" });
+
+    if (canPost) {
+      wrap.append(
+        section(
+          me.role === "staff" ? "New class announcement" : "New announcement",
+          makeForm(
+            [
+              { name: "title", label: "Title" },
+              { name: "body", label: "Message", type: "textarea" },
+              { name: "audience", label: "For (class / year, optional)", required: false },
+            ],
+            "Publish",
+            async (v) => {
+              if (await ins("announcements", {
+                title: v.title, body: v.body, audience: v.audience,
+                by_name: me.name, by_role: me.role,
+              })) {
+                toast("Announcement published.");
+                await refresh(["announcements"]);
+              }
+            }
+          )
+        )
+      );
+    }
+
+    wrap.append(
+      section(
+        "Announcements",
+        T.announcements.length
+          ? h("ul", { class: "items" }, T.announcements.map((a) => {
+              const canDelete = me.role === "admin" || me.role === "hod" || a.owner === me.uid;
+              return h(
+                "li",
+                {},
+                h("div", { class: "item-head" }, h("strong", {}, a.title), badge(a.audience || "All")),
+                h("p", {}, a.body),
+                meta(a.date, `by ${a.by_name}${a.by_role ? " (" + ROLES[a.by_role].label + ")" : ""}`),
+                canDelete && canPost ? h("div", { class: "actions" }, delBtn(() => removeFrom("announcements", a.id))) : null
+              );
+            }))
+          : empty("No announcements yet.")
+      )
+    );
+    return wrap;
+  }
+
+  // =====================================================
+  //  11. NOTES / PYQ / ASSIGNMENTS  (Supabase Storage)
+  // =====================================================
+  async function downloadFile(m) {
+    const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(m.file_path, 60, { download: m.file_name });
+    if (error) { toast(error.message); return; }
+    const a = h("a", { href: data.signedUrl });
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+
+  function materialsView(kinds, canUpload) {
+    const wrap = h("div", { class: "stack" });
+
+    if (canUpload) {
+      const fields = [];
+      if (kinds.length > 1) {
+        fields.push({ name: "kind", label: "Type", type: "select", options: kinds.map((k) => [k, KIND_LABEL[k]]), value: kinds[0] });
+      }
+      fields.push({ name: "title", label: "Title" }, { name: "subject", label: "Subject" });
+      if (kinds.length === 1 && kinds[0] === "assignment") {
+        fields.push({ name: "due", label: "Last date (optional)", type: "date", required: false });
+      }
+      fields.push({ name: "file", label: "File (PDF / document, max 10 MB)", type: "file", accept: ".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png" });
+
+      wrap.append(
+        section(
+          "Upload",
+          makeForm(fields, "Upload", async (v) => {
+            if (v.file.size > MAX_FILE) {
+              toast("File is bigger than 10 MB.");
+              return;
+            }
+            const path = `${me.uid}/${Date.now()}-${v.file.name.replace(/[^\w.\-]+/g, "_")}`;
+            const up = await sb.storage.from(BUCKET).upload(path, v.file, { contentType: v.file.type || undefined });
+            if (up.error) { toast(up.error.message); return; }
+            const ok = await ins("materials", {
+              kind: v.kind || kinds[0], title: v.title, subject: v.subject,
+              due: v.due || null, file_name: v.file.name, file_path: path,
+              by_name: me.name, by_role: me.role,
+            });
+            if (!ok) {
+              await sb.storage.from(BUCKET).remove([path]);
+              return;
+            }
+            toast("Uploaded.");
+            await refresh(["materials"]);
+          })
+        )
+      );
+    }
+
+    const items = T.materials.filter((m) => kinds.includes(m.kind));
+    wrap.append(
+      section(
+        kinds.length === 1 ? KIND_LABEL[kinds[0]] : "Uploaded files",
+        items.length
+          ? h("ul", { class: "items" }, items.map((m) =>
+              h(
+                "li",
+                {},
+                h("div", { class: "item-head" }, h("strong", {}, m.title), kinds.length > 1 ? badge(KIND_LABEL[m.kind]) : null),
+                meta(m.subject, m.due ? "Last date: " + m.due : "", m.date, "by " + m.by_name),
+                h("div", { class: "actions" },
+                  h("button", { class: "btn-sm", type: "button", onclick: () => downloadFile(m) }, "Download"),
+                  canUpload && (me.role === "admin" || m.owner === me.uid)
+                    ? delBtn(() => removeFrom("materials", m.id))
+                    : null)
+              )))
+          : empty("Nothing uploaded yet.")
+      )
+    );
+    return wrap;
+  }
+
+  // =====================================================
+  //  12. TIMETABLE (Admin edits, others view)
+  // =====================================================
+  function timetableView(canEdit) {
+    const wrap = h("div", { class: "stack" });
+
+    if (canEdit) {
+      wrap.append(
+        section(
+          "Add period",
+          makeForm(
+            [
+              { name: "day", label: "Day", type: "select", options: DAYS, value: DAYS[0] },
+              { name: "time", label: "Time (e.g. 9:30 - 10:20)" },
+              { name: "subject", label: "Subject" },
+              { name: "staff", label: "Staff", required: false },
+              { name: "cls", label: "Class (e.g. III B.Sc CS)", required: false },
+            ],
+            "Add",
+            async (v) => {
+              if (await ins("timetable", { day: v.day, slot: v.time, subject: v.subject, staff: v.staff, cls: v.cls })) {
+                toast("Added.");
+                await refresh(["timetable"]);
+              }
+            }
+          )
+        )
+      );
+    }
+
+    const byDay = DAYS.map((day) => [
+      day,
+      T.timetable.filter((t) => t.day === day).sort((a, b) => a.slot.localeCompare(b.slot)),
+    ]).filter(([, list]) => list.length);
+
+    if (!byDay.length) wrap.append(section("Timetable", empty("Timetable not added yet.")));
+    byDay.forEach(([day, list]) =>
+      wrap.append(
+        section(
+          day,
+          table(
+            canEdit ? ["Time", "Subject", "Staff", "Class", ""] : ["Time", "Subject", "Staff", "Class"],
+            list.map((t) => [
+              t.slot, t.subject, t.staff || "-", t.cls || "-",
+              ...(canEdit ? [delBtn(() => removeFrom("timetable", t.id))] : []),
+            ])
+          )
+        )
+      )
+    );
+    return wrap;
+  }
+
+  // =====================================================
+  //  13. UNIVERSITY RESULTS LINKS
+  // =====================================================
+  function resultsView(canEdit) {
+    const wrap = h("div", { class: "stack" });
+
+    if (canEdit) {
+      wrap.append(
+        section(
+          "Add result link",
+          makeForm(
+            [
+              { name: "title", label: "Title" },
+              { name: "url", label: "Link (https://...)", type: "url" },
+            ],
+            "Add",
+            async (v, f, msg) => {
+              const url = safeUrl(v.url);
+              if (!url) { msg.textContent = "Enter a valid http or https link."; return; }
+              if (await ins("results", { title: v.title, url })) {
+                toast("Link added.");
+                await refresh(["results"]);
+              }
+            }
+          )
+        )
+      );
+    }
+
+    wrap.append(
+      section(
+        "University results",
+        T.results.length
+          ? h("ul", { class: "items" }, T.results.map((r) =>
+              h("li", {},
+                h("strong", {}, r.title),
+                h("div", { class: "actions" },
+                  h("a", { class: "btn-sm", href: safeUrl(r.url) || "#", target: "_blank", rel: "noopener noreferrer" }, "Open"),
+                  canEdit ? delBtn(() => removeFrom("results", r.id)) : null))))
+          : empty("No links yet.")
+      )
+    );
+    return wrap;
+  }
+
+  // =====================================================
+  //  14. EVENTS (HOD)
+  // =====================================================
+  function eventsView() {
+    const events = [...T.events].sort((a, b) => a.date.localeCompare(b.date));
+    return h(
+      "div",
+      { class: "stack" },
+      section(
+        "New event",
+        makeForm(
+          [
+            { name: "title", label: "Event name" },
+            { name: "date", label: "Date", type: "date" },
+            { name: "venue", label: "Venue", required: false },
+          ],
+          "Add event",
+          async (v) => {
+            if (await ins("events", { title: v.title, date: v.date, venue: v.venue })) {
+              toast("Event added.");
+              await refresh(["events"]);
+            }
+          }
+        )
+      ),
+      section(
+        "Department events",
+        events.length
+          ? h("ul", { class: "items" }, events.map((e) =>
+              h("li", {}, h("strong", {}, e.title), meta(e.date, e.venue),
+                h("div", { class: "actions" }, delBtn(() => removeFrom("events", e.id))))))
+          : empty("No events yet.")
+      )
+    );
+  }
+
+  // =====================================================
+  //  15. USERS  (Admin: all roles, HOD: staff, HOD students: read only)
+  // =====================================================
+  // Creates a login without logging the current admin / HOD out
+  async function createAccount(r, key, name, dob) {
+    const tmp = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "tmp-" + uid() },
+    });
+    const { data, error } = await tmp.auth.signUp({ email: emailFor(r, key), password: dob });
+    if (error) {
+      return /registered|exists/i.test(error.message)
+        ? "This ID already has a login. Remove it in Supabase (Authentication -> Users) to create it again."
+        : error.message;
+    }
+    if (!data.user) return "Could not create the login.";
+    const { error: pe } = await sb.from("profiles").insert({ id: data.user.id, role: r, login_id: key, name });
+    return pe ? pe.message : null;
+  }
+
+  function usersView({ roles, readOnly = false }) {
+    const wrap = h("div", { class: "stack" });
+
+    if (!readOnly) {
+      const cur = editTarget ? T.profiles.find((p) => p.id === editTarget) : null;
+      const fields = [];
+      if (cur) {
+        fields.push(
+          { name: "name", label: "Name", value: cur.name },
+          { name: "id", label: "ID / Roll No", value: cur.login_id, readonly: true }
+        );
+      } else {
+        if (roles.length > 1) {
+          fields.push({ name: "role", label: "Role", type: "select", options: roles.map((r) => [r, ROLES[r].label]), value: roles[0] });
+        }
+        fields.push(
+          { name: "name", label: "Name" },
+          { name: "id", label: "ID / Roll No" },
+          { name: "dob", label: "Date of birth (this is the login password)", type: "date" }
+        );
+      }
+
+      wrap.append(
+        section(
+          cur ? "Edit account" : "Create account",
+          makeForm(fields, cur ? "Update" : "Create account", async (v, f, msg) => {
+            if (cur) {
+              if (await upd("profiles", cur.id, { name: v.name })) {
+                editTarget = null;
+                toast("Saved.");
+                await refresh(["profiles"]);
+              }
+              return;
+            }
+            const err = await createAccount(v.role || roles[0], v.id.toUpperCase(), v.name, v.dob);
+            if (err) { msg.textContent = err; return; }
+            toast("Account created.");
+            await refresh(["profiles"]);
+          }),
+          cur
+            ? h("button", { class: "btn-sm danger", type: "button", onclick: () => { editTarget = null; rerender(); } }, "Cancel edit")
+            : null
+        )
+      );
+    }
+
+    const rows = T.profiles
+      .filter((p) => roles.includes(p.role))
+      .sort((a, b) => a.role.localeCompare(b.role) || a.login_id.localeCompare(b.login_id));
+
+    const heads = readOnly ? ["Roll No", "Name", "Email", "Phone"] : ["Role", "ID", "Name", ""];
+    const body = rows.map((p) =>
+      readOnly
+        ? [p.login_id, p.name, p.email || "-", p.phone || "-"]
+        : [
+            ROLES[p.role].label, p.login_id, p.name,
+            h("div", { class: "actions" },
+              h("button", { class: "btn-sm", type: "button", onclick: () => { editTarget = p.id; rerender(); } }, "Edit"),
+              delBtn(async () => {
+                if (!confirm("Delete this account?")) return;
+                if (await del("profiles", p.id)) {
+                  editTarget = null;
+                  await refresh(["profiles"]);
+                }
+              })),
+          ]
+    );
+
+    wrap.append(section("Accounts", rows.length ? table(heads, body) : empty("No accounts yet.")));
+    return wrap;
+  }
+
+  // =====================================================
+  //  16. ACADEMICS  (Staff enters, Student views, HOD reports)
+  // =====================================================
+  function academicsEntryView() {
+    const students = T.profiles.filter((p) => p.role === "student");
+    const wrap = h("div", { class: "stack" });
+
+    if (!students.length) {
+      wrap.append(section("Student academics", empty("No students have registered yet.")));
+    } else {
+      wrap.append(
+        section(
+          "Add marks",
+          makeForm(
+            [
+              { name: "roll", label: "Student", type: "select", options: students.map((p) => [p.login_id, `${p.login_id} - ${p.name}`]), value: students[0].login_id },
+              { name: "semester", label: "Semester", type: "select", options: ["1", "2", "3", "4", "5", "6"], value: "1" },
+              { name: "subject", label: "Subject" },
+              { name: "marks", label: "Marks (0 - 100)", type: "number", min: 0, max: 100 },
+            ],
+            "Save",
+            async (v, f, msg) => {
+              const marks = Number(v.marks);
+              if (Number.isNaN(marks) || marks < 0 || marks > 100) {
+                msg.textContent = "Marks must be between 0 and 100.";
+                return;
+              }
+              const st = students.find((p) => p.login_id === v.roll);
+              if (await ins("academics", {
+                roll: v.roll, name: st ? st.name : "", semester: v.semester,
+                subject: v.subject, marks, by_name: me.name,
+              })) {
+                toast("Saved.");
+                await refresh(["academics"]);
+              }
+            }
+          )
+        )
+      );
+    }
+
+    const recs = [...T.academics].sort((a, b) => a.roll.localeCompare(b.roll) || a.semester.localeCompare(b.semester));
+    wrap.append(
+      section(
+        "Entered records",
+        recs.length
+          ? table(["Roll No", "Name", "Sem", "Subject", "Marks", ""],
+              recs.map((r) => [r.roll, r.name, r.semester, r.subject, r.marks, delBtn(() => removeFrom("academics", r.id))]))
+          : empty("No records yet.")
+      )
+    );
+    return wrap;
+  }
+
+  function studentAcademicsView() {
+    const recs = T.academics.filter((r) => r.roll === me.id);
+    if (!recs.length) return section("Academic details", empty("No marks have been added for you yet."));
+
+    const wrap = h("div", { class: "stack" });
+    const avg = recs.reduce((t, r) => t + r.marks, 0) / recs.length;
+    wrap.append(h("div", { class: "tiles" }, [tile("Subjects", recs.length), tile("Average marks", avg.toFixed(1))]));
+
+    [...new Set(recs.map((r) => r.semester))].sort().forEach((sem) =>
+      wrap.append(
+        section(
+          `Semester ${sem}`,
+          table(["Subject", "Marks", "Result"],
+            recs.filter((r) => r.semester === sem).map((r) => [r.subject, r.marks, r.marks >= PASS_MARK ? "Pass" : "Fail"]))
+        )
+      )
+    );
+    return wrap;
+  }
+
+  function reportsView() {
+    const recs = T.academics;
+    if (!recs.length) return section("Academic reports", empty("No academic records yet."));
+    const groups = {};
+    recs.forEach((r) => { (groups[r.roll] = groups[r.roll] || []).push(r); });
+    const rows = Object.entries(groups)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([roll, list]) => {
+        const avg = list.reduce((t, r) => t + r.marks, 0) / list.length;
+        const failed = list.filter((r) => r.marks < PASS_MARK).length;
+        return [roll, list[0].name, list.length, avg.toFixed(1), list.length - failed, failed];
+      });
+    return section("Student-wise report", table(["Roll No", "Name", "Subjects", "Average", "Passed", "Failed"], rows));
+  }
+
+  // =====================================================
+  //  17. PROFILE (Student)
+  // =====================================================
+  function profileView() {
+    const p = T.profiles.find((x) => x.id === me.uid) || {};
+    return section(
+      "My profile",
+      makeForm(
+        [
+          { name: "roll", label: "Roll No", value: me.id, readonly: true },
+          { name: "name", label: "Name", value: p.name || me.name },
+          { name: "email", label: "Email", type: "email", value: p.email || "", required: false },
+          { name: "phone", label: "Phone", type: "tel", value: p.phone || "", required: false },
+        ],
+        "Save profile",
+        async (v) => {
+          if (await upd("profiles", me.uid, { name: v.name, email: v.email, phone: v.phone })) {
+            me.name = v.name;
+            updateNav();
+            toast("Profile saved.");
+            await refresh(["profiles"]);
+          }
+        }
+      )
+    );
+  }
+
+  // =====================================================
+  //  18. WEBSITE CONTENT (Admin)
+  // =====================================================
+  function contentView() {
+    const cal = [...T.calendar].sort((a, b) => a.date.localeCompare(b.date));
+    return h(
+      "div",
+      { class: "stack" },
+      section(
+        "About section text",
+        makeForm(
+          [{ name: "about", label: "About the department", type: "textarea", value: aboutText }],
+          "Save",
+          async (v) => {
+            if (await run(sb.from("site_content").upsert({ key: "about", value: v.about }))) {
+              aboutText = v.about;
+              renderAbout();
+              toast("About section updated.");
+            }
+          }
+        )
+      ),
+      section(
+        "Academic calendar",
+        makeForm(
+          [
+            { name: "title", label: "What" },
+            { name: "date", label: "Date", type: "date" },
+          ],
+          "Add to calendar",
+          async (v) => {
+            if (await ins("calendar", { title: v.title, date: v.date })) {
+              toast("Added.");
+              await refresh(["calendar"]);
+            }
+          }
+        ),
+        cal.length
+          ? h("ul", { class: "items" }, cal.map((c) =>
+              h("li", {}, h("strong", {}, c.title), meta(c.date),
+                h("div", { class: "actions" }, delBtn(() => removeFrom("calendar", c.id))))))
+          : empty("Nothing added yet.")
+      )
+    );
+  }
+
+  // =====================================================
+  //  19. INIT
+  // =====================================================
+  async function init() {
+    $("#year").textContent = new Date().getFullYear();
+    renderAbout();
+    if (sb) {
+      await loadAbout();
+      // Restore a previous login after page refresh
+      const { data } = await sb.auth.getSession();
+      if (data && data.session) {
+        const p = await getProfile(data.session.user.id);
+        if (p) {
+          setMe(p);
+          await loadAll();
+        } else {
+          await sb.auth.signOut();
+        }
+      }
+    }
+    updateNav();
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>
